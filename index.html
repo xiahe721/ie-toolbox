@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="IE 工具箱：GearSense 与各类内部工具的入口。"
+    />
+    <title>IE 工具箱</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("ie-toolbox.theme") || "auto";
+          var dark =
+            stored === "dark" ||
+            (stored === "auto" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.add(
+            dark ? "mdui-theme-dark" : "mdui-theme-light",
+          );
+        } catch (error) {
+          document.documentElement.classList.add("mdui-theme-light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
